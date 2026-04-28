@@ -1,0 +1,47 @@
+﻿<Window x:Class="TextAnalyzerApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Analizator Tekstu PRO" Height="550" Width="650"
+        Background="#F3F4F6" FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#334155"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Wprowadź tekst do analizy:" FontWeight="Bold" Margin="0,0,0,8" />
+        <TextBox x:Name="InputTextBox" Grid.Row="1" AcceptsReturn="True" TextWrapping="Wrap" 
+                 VerticalScrollBarVisibility="Auto" Margin="0,0,0,20" />
+
+        <TextBlock Grid.Row="2" Text="Wpisz słowo, którego chcesz szukać:" FontWeight="Bold" Margin="0,0,0,8" />
+        <TextBox x:Name="SearchWordTextBox" Grid.Row="3" Height="42" Margin="0,0,0,20" />
+
+        <Button x:Name="AnalyzeButton" Grid.Row="4" Content="ANALIZUJ TEKST" Height="45" 
+                Background="#0284C7" Foreground="White" FontWeight="Bold" FontSize="15"
+                BorderThickness="0" Cursor="Hand" Click="AnalyzeButton_Click" Margin="0,0,0,20" />
+
+        <Border Grid.Row="5" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="15">
+            <TextBlock x:Name="ResultTextBlock" Text="Tutaj pojawią się wyniki analizy..." TextWrapping="Wrap" />
+        </Border>
+    </Grid>
+</Window>
